@@ -1,4 +1,4 @@
-export const abi = [
+export const RollupV1ABI = [
   { inputs: [], stateMutability: "nonpayable", type: "constructor" },
   {
     anonymous: false,

@@ -5,7 +5,7 @@ import StatLoader from "./loaders/stat-loader";
 import { getMonthly } from "@/queries";
 import { useQuery } from "@tanstack/react-query";
 import { useReadContracts } from "wagmi";
-import { rollupContract } from "@/config/rollup";
+import { rollupContract } from "@/config/contracts";
 import { hexToNumber, type Address } from "viem";
 
 const formatter = new Intl.NumberFormat("en-US");
