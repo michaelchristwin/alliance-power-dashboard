@@ -48,8 +48,8 @@ function Statistics({ m3terIds }: { m3terIds: number[] }) {
     const validAccounts = validAccountsV1.map(
       (value, index) => value + validAccountsV2[index],
     );
-    console.log("validAccounts: ", validAccounts);
-    console.log("validAccountsV2: ", validAccountsV2);
+    // console.log("validAccounts: ", validAccounts);
+    // console.log("validAccountsV2: ", validAccountsV2);
 
     const energyData = validAccounts.reduce((sum, val) => sum + val, 0);
     const totalEnergy = energyData / 1000;
