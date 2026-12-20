@@ -5,7 +5,7 @@ import StatLoader from "./loaders/stat-loader";
 import { getAccounts } from "@/queries";
 import { useQuery } from "@tanstack/react-query";
 import { useReadContracts } from "wagmi";
-import { rollupContract } from "@/config/contracts";
+import { RollupV1 } from "@/config/contracts";
 import { hexToNumber, type Address } from "viem";
 
 const formatter = new Intl.NumberFormat("en-US");
@@ -27,7 +27,7 @@ function Statistics2({ m3terIds }: { m3terIds: number[] }) {
     useReadContracts({
       allowFailure: true,
       contracts: m3terIds.map((id) => ({
-        ...rollupContract,
+        ...RollupV1,
         functionName: "account",
         args: [BigInt(id)],
       })),
