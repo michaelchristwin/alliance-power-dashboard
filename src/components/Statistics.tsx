@@ -2,7 +2,7 @@ import { motion, type Variants } from "motion/react";
 import { GiElectric } from "react-icons/gi";
 import { FaSolarPanel, FaLeaf, FaDollarSign } from "react-icons/fa";
 import { useReadContracts } from "wagmi";
-import { rollupContract } from "@/config/rollup";
+import { RollupV2 } from "@/config/contracts";
 import StatLoader from "./loaders/stat-loader";
 import { hexToNumber, type Address } from "viem";
 
@@ -24,7 +24,7 @@ function Statistics({ m3terIds }: { m3terIds: number[] }) {
   const { data: accountHexes, isLoading } = useReadContracts({
     allowFailure: true,
     contracts: m3terIds.map((id) => ({
-      ...rollupContract,
+      ...RollupV2,
       functionName: "account",
       args: [BigInt(id)],
     })),
@@ -35,9 +35,22 @@ function Statistics({ m3terIds }: { m3terIds: number[] }) {
   }
 
   if (accountHexes) {
-    const validAccounts = accountHexes
+    const validAccountsV1 = [
+      16579.763696, 11423.569166, 7840.760491, 110.635376, 22735.615893,
+      7174.776847, 13914.931534, 2936.641233, 25581.781088, 17171.662602,
+      33583.552707, 13972.348511, 29939.2246, 2094.377575, 4745.576363,
+      44363.203445, 2889.646316, 8017.48512, 67.371768,
+    ];
+
+    const validAccountsV2 = accountHexes
       .filter((item) => item.status === "success")
       .map((item) => hexToNumber(item.result as Address) / 1_000_000);
+    const validAccounts = validAccountsV1.map(
+      (value, index) => value + validAccountsV2[index],
+    );
+    // console.log("validAccounts: ", validAccounts);
+    // console.log("validAccountsV2: ", validAccountsV2);
+
     const energyData = validAccounts.reduce((sum, val) => sum + val, 0);
     const totalEnergy = energyData / 1000;
     const carbonSaved = 0.36 * energyData;
